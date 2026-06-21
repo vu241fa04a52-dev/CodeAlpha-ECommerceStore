@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nike Air Max Details</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(
+135deg,
+#0f172a,
+#1e293b,
+#312e81,
+#0f172a
+);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+color:white;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+.top-bar{
+padding:20px;
+}
+
+.back-btn{
+background:rgba(255,255,255,.1);
+border:none;
+padding:12px 25px;
+border-radius:12px;
+color:white;
+backdrop-filter:blur(15px);
+cursor:pointer;
+transition:.4s;
+}
+.back-btn:hover{
+
+transform:translateX(-8px);
+
+background:rgba(255,255,255,.2);
+
+}
+.hero{
+padding:40px 0;
+}
+
+.gallery{
+background:rgba(255,255,255,.08);
+padding:25px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+}
+
+.main-image{
+width:100%;
+height:500px;
+object-fit:cover;
+border-radius:20px;
+transition:.5s;
+cursor:pointer;
+}
+.main-image:hover{
+
+transform:scale(1.03);
+
+}
+
+.details{
+background:rgba(255,255,255,.08);
+padding:30px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+}
+
+.product-title{
+font-size:42px;
+font-weight:900;
+}
+
+.rating{
+color:#FFD700;
+font-size:18px;
+margin:10px 0;
+}
+
+.price{
+font-size:40px;
+font-weight:900;
+color:#22c55e;
+}
+
+.old-price{
+text-decoration:line-through;
+color:#cbd5e1;
+}
+
+.offer{
+background:#e60023;
+display:inline-block;
+padding:6px 14px;
+border-radius:25px;
+margin-top:10px;
+}
+
+.desc{
+margin-top:25px;
+line-height:1.8;
+}
+
+.btn-cart{
+background:#e60023;
+border:none;
+padding:14px 30px;
+border-radius:12px;
+color:white;
+font-weight:700;
+margin-top:20px;
+transition:.4s;
+}
+
+.btn-buy{
+background:#111;
+border:none;
+padding:14px 30px;
+border-radius:12px;
+color:white;
+font-weight:700;
+margin-top:20px;
+margin-left:10px;
+transition:.4s;
+}
+
+.section-title{
+font-size:32px;
+font-weight:800;
+margin:50px 0 20px;
+}
+
+
+
+.customer-photos{
+display:flex;
+gap:15px;
+overflow-x:auto;
+}
+
+.customer-photos img{
+width:180px;
+height:180px;
+object-fit:cover;
+border-radius:15px;
+}
+
+@keyframes bgMove{
+0%{
+background-position:0% 50%;
+}
+50%{
+background-position:100% 50%;
+}
+100%{
+background-position:0% 50%;
+}
+}
+.btn-cart:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 15px 35px rgba(230,0,35,.5);
+
+}
+
+.btn-buy:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 15px 35px rgba(0,0,0,.5);
+
+}
+.review-card{
+
+background:rgba(255,255,255,.08);
+
+padding:25px;
+
+border-radius:20px;
+
+backdrop-filter:blur(20px);
+
+margin-bottom:20px;
+
+transition:.4s;
+
+}
+
+.review-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+}
+.glow{
+position:fixed;
+border-radius:50%;
+filter:blur(90px);
+z-index:-1;
+}
+
+.glow1{
+width:300px;
+height:300px;
+background:#ff006e;
+top:100px;
+left:-100px;
+animation:float1 8s ease-in-out infinite;
+}
+
+.glow2{
+width:250px;
+height:250px;
+background:#3a86ff;
+right:-80px;
+top:300px;
+animation:float2 10s ease-in-out infinite;
+}
+
+.glow3{
+width:280px;
+height:280px;
+background:#8338ec;
+bottom:50px;
+left:40%;
+animation:float3 9s ease-in-out infinite;
+}
+
+@keyframes float1{
+50%{
+transform:translateY(-40px);
+}
+}
+
+@keyframes float2{
+50%{
+transform:translateY(40px);
+}
+}
+
+@keyframes float3{
+50%{
+transform:translateY(-30px);
+}
+}
+.footer{
+
+margin-top:80px;
+
+padding:40px;
+
+text-align:center;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border-top:1px solid rgba(255,255,255,.1);
+
+}
+
+.footer h3{
+
+font-weight:800;
+
+margin-bottom:10px;
+
+}
+
+.footer p{
+
+color:#cbd5e1;
+
+}
+</style>
+</head>
+
+<body>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+<div class="glow glow3"></div>
+<div class="container top-bar">
+
+<button
+class="back-btn"
+onclick="window.location.href='shoes.html'">
+
+← Back To Watches
+
+</button>
+
+</div>
+
+<div class="container hero">
+
+<div class="row g-4">
+
+<div class="col-lg-6">
+
+<div class="gallery">
+<img
+id="mainImage"
+class="main-image"
+src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="details">
+
+<div class="product-title">
+Nike Air Max
+</div>
+
+<div class="rating">
+⭐⭐⭐⭐⭐ (4.8 Ratings)
+</div>
+
+<div class="price">
+₹4,999
+</div>
+
+<div class="old-price">
+₹6,499
+</div>
+
+<div class="offer">
+23% OFF
+</div>
+
+<div class="desc">
+
+Nike Air Max shoes with premium cushioning and a sleek design. Perfect for both casual wear and athletic activities.
+
+</div>
+
+<button class="btn-cart"
+onclick="addToCart()">
+Add To Cart
+</button>
+
+<button class="btn-buy"
+onclick="buyNow()">
+Buy Now
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<h2 class="section-title">
+Specifications
+</h2>
+
+<div class="review-card">
+
+<p><b>Brand :</b> Nike</p>
+<p><b>Model :</b> Air Max Pro</p>
+<p><b>Type :</b> Running Shoes</p>
+<p><b>Material :</b> Mesh & Synthetic</p>
+<p><b>Sole :</b> Rubber Sole</p>
+<p><b>Closure :</b> Lace-Up</p>
+<p><b>Comfort :</b> Air Cushion Technology</p>
+<p><b>Warranty :</b> 6 Months</p>
+<p><b>Color :</b> Black & Red</p>
+<p><b>Weight :</b> 320g</p>
+
+</div>
+
+<h2 class="section-title">
+Customer Reviews
+</h2>
+
+<div class="review-card">
+
+<h4>Bhavana ⭐⭐⭐⭐⭐</h4>
+
+<p>
+Excellent shoes. Premium quality,
+stylish design and fast delivery.
+</p>
+
+</div>
+
+<div class="review-card">
+
+<h4>Yakshita Uday ⭐⭐⭐⭐⭐</h4>
+
+<p>
+Loved the design and finish.
+Worth every rupee.
+</p>
+
+</div>
+
+<div class="review-card">
+
+<h4>Yasaswini ⭐⭐⭐⭐⭐</h4>
+
+<p>
+Amazing shoes with premium look.
+Highly recommended.
+</p>
+
+</div>
+
+</div>
+<script>
+
+async function addToCart(){
+alert("Function Working");
+let item = {
+
+name:"Nike Air Max",
+price:4999,
+qty:1,
+bookingDate:new Date().toLocaleDateString(),
+deliveryDate:new Date(
+Date.now()+5*24*60*60*1000
+).toLocaleDateString()
+
+};
+
+let response = await fetch(
+"http://localhost:5000/add-cart",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(item)
+}
+);
+
+let data = await response.json();
+
+if(data.success){
+
+alert("Added To Cart");
+
+window.location.href="cart.html";
+
+}
+
+}
+async function buyNow(){
+alert("Function Working");
+let item = {
+
+name:"Nike Air Max",
+price:4999,
+qty:1,
+bookingDate:new Date().toLocaleDateString(),
+deliveryDate:new Date(
+Date.now()+5*24*60*60*1000
+).toLocaleDateString()
+
+};
+
+let response = await fetch(
+"http://localhost:5000/add-cart",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify(item)
+}
+);
+
+let data = await response.json();
+
+if(data.success){
+
+alert("Proceeding To Checkout");
+
+window.location.href="checkout.html";
+
+}
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NovaCart Products</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f8f9fa;
+}
+#loader{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#111;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+color:white;
+font-size:50px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+.navbar{
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter:blur(15px);
+box-shadow:0 8px 30px rgba(0,0,0,.08);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:34px;
+font-weight:900;
+color:#e60023;
+letter-spacing:1px;
+transition:.4s;
+}
+
+.logo:hover{
+transform:scale(1.05);
+}
+.nav-icon{
+cursor:pointer;
+transition:.3s;
+color:#444;
+}
+
+.nav-icon:hover{
+color:#e60023;
+transform:translateY(-3px) scale(1.1);
+}
+.cart-badge{
+position:absolute;
+top:-8px;
+right:-10px;
+background:#e60023;
+color:white;
+font-size:11px;
+padding:3px 7px;
+border-radius:50%;
+font-weight:700;
+}
+.hero{
+height:45vh;
+background:
+linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+animation:zoomBg 12s infinite alternate;
+}
+
+.hero h1{
+font-size:48px;
+font-weight:900;
+animation:slideUp 1s ease;
+}
+.hero p{
+font-size:20px;
+animation:slideUp 1.5s ease;
+}
+.hero-content{
+text-align:center;
+color:white;
+}
+
+.hero-content h1{
+font-size:52px;
+font-weight:900;
+margin-bottom:15px;
+animation:slideUp 1s ease;
+text-shadow:0 4px 20px rgba(0,0,0,.4);
+}
+
+.hero-content p{
+font-size:20px;
+margin-bottom:25px;
+animation:slideUp 1.5s ease;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+}
+.shop-btn{
+background:#e60023;
+color:white;
+padding:15px 35px;
+border-radius:50px;
+text-decoration:none;
+font-weight:700;
+transition:.4s;
+}
+
+.shop-btn:hover{
+background:white;
+color:#e60023;
+}
+.shop-btn{
+box-shadow:0 10px 25px rgba(230,0,35,.3);
+}
+
+.shop-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 35px rgba(230,0,35,.5);
+}
+.search-box{
+max-width:500px;
+margin:auto;
+margin-top:-30px;
+z-index:10;
+position:relative;
+}
+.search-box input{
+border:none;
+border-radius:50px;
+padding:18px 25px;
+box-shadow:0 8px 25px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.search-box input:focus{
+transform:scale(1.02);
+box-shadow:0 10px 30px rgba(230,0,35,.2);
+outline:none;
+}
+
+.category-btn{
+margin:5px;
+border-radius:25px;
+transition:.4s;
+}
+.category-btn:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 0 15px rgba(230,0,35,.4);
+
+}
+
+.product-card{
+background:white;
+border-radius:20px;
+overflow:hidden;
+max-width:320px;
+margin:auto;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.4s;
+animation:floatCard 4s ease-in-out infinite;
+}
+
+.product-card:hover{
+transform:translateY(-15px) scale(1.03);
+box-shadow:0 20px 45px rgba(0,0,0,.18);
+}
+
+.product-card img{
+width:100%;
+height:180px;
+object-fit:cover;
+transition:.4s;
+}
+
+.product-card:hover img{
+transform:scale(1.12);
+}
+
+.price{
+color:#e60023;
+font-size:24px;
+font-weight:800;
+}
+.rating{
+color:#ffb400;
+font-size:14px;
+margin-bottom:8px;
+}
+.rating{
+color:#ffb400;
+font-size:14px;
+margin-bottom:8px;
+}
+.discount-badge{
+position:absolute;
+top:0;
+left:0;
+background:#e60023;
+color:white;
+padding:6px 12px;
+border-radius:0 0 12px 0;
+font-size:12px;
+font-weight:700;
+z-index:10;
+}
+.btn-cart{
+background:#e60023;
+color:white;
+width:100%;
+border:none;
+padding:12px;
+border-radius:10px;
+font-weight:700;
+transition:.4s;
+}
+.btn-cart:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 0 25px rgba(230,0,35,.7);
+
+}
+.offer-banner{
+margin:50px auto;
+width:90%;
+background:linear-gradient(135deg,#e60023,#ff4d6d);
+border-radius:25px;
+padding:50px;
+text-align:center;
+color:white;
+box-shadow:0 15px 35px rgba(230,0,35,.3);
+animation:slideUp 1s ease;
+}
+
+.offer-content h2{
+font-size:42px;
+font-weight:900;
+margin-bottom:15px;
+}
+
+.offer-content p{
+font-size:18px;
+margin-bottom:20px;
+}
+
+.offer-btn{
+background:white;
+color:#e60023;
+border:none;
+padding:14px 35px;
+border-radius:50px;
+font-weight:700;
+transition:.4s;
+}
+
+.offer-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px rgba(255,255,255,.4);
+}
+.reviews-section{
+padding:70px 0;
+background:#fff;
+}
+
+.review-card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+transition:.4s;
+}
+
+.review-card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 40px rgba(0,0,0,.15);
+}
+
+footer{
+background:#111;
+color:white;
+padding:30px;
+text-align:center;
+margin-top:60px;
+}
+.discount-badge{
+position:absolute;
+background:#e60023;
+color:white;
+padding:6px 12px;
+border-radius:0 0 12px 0;
+font-size:12px;
+font-weight:700;
+z-index:10;
+}
+.btn-details{
+width:100%;
+margin-top:10px;
+padding:10px;
+border:2px solid #e60023;
+background:white;
+color:#e60023;
+border-radius:10px;
+font-weight:700;
+transition:.4s;
+}
+
+.btn-details:hover{
+background:#e60023;
+color:white;
+}
+.btn-details{
+width:100%;
+margin-top:10px;
+padding:10px;
+border:2px solid #e60023;
+background:white;
+color:#e60023;
+border-radius:10px;
+font-weight:700;
+transition:.4s;
+}
+
+.btn-details:hover{
+background:#e60023;
+color:white;
+}
+.btn-details{
+width:100%;
+margin-top:10px;
+padding:10px;
+border:2px solid #e60023;
+background:white;
+color:#e60023;
+border-radius:10px;
+font-weight:700;
+transition:all .4s ease;
+}
+
+.btn-details:hover{
+background:#e60023;
+color:white;
+transform:translateY(-5px) scale(1.03);
+box-shadow:0 10px 25px rgba(230,0,35,.4);
+}
+@keyframes slideUp{
+from{
+opacity:0;
+transform:translateY(60px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes zoomBg{
+from{
+background-size:100%;
+}
+to{
+background-size:110%;
+}
+}
+@keyframes floatCard{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+}
+#categoryMenu{
+display:none;
+margin-top:20px;
+}
+
+#categoryMenu button{
+background:white;
+border:none;
+padding:12px 25px;
+margin:8px;
+border-radius:50px;
+font-weight:700;
+transition:.4s;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+
+#categoryMenu button:hover{
+transform:translateY(-5px) scale(1.05);
+background:#e60023;
+color:white;
+box-shadow:0 12px 25px rgba(230,0,35,.4);
+}
+</style>
+</head>
+
+<body>
+<div id="loader">
+    NovaCart
+</div>
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+<a class="navbar-brand logo">NovaCart</a>
+
+<div class="d-flex align-items-center gap-4">
+
+<form class="d-flex" style="width:320px;">
+<input class="form-control rounded-pill px-4"
+placeholder="🔍 Search Products">
+</form>
+
+<div class="position-relative">
+
+<i class="bi bi-heart fs-4 nav-icon"></i>
+
+<span class="wishlist-badge">
+0
+</span>
+
+</div>
+
+<div class="position-relative">
+
+<i class="bi bi-cart3 fs-4 nav-icon"></i>
+
+<span class="cart-badge">
+0
+</span>
+
+</div>
+
+<i class="bi bi-person-circle fs-4 nav-icon"></i>
+
+</div>
+</div>
+</nav>
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Explore Premium Products</h1>
+
+<p>
+Discover the latest trends in Phones,
+Fashion, Watches and Shoes
+</p>
+
+<button id="shopNowBtn" class="shop-btn">
+Shop Now
+</button>
+<div id="categoryMenu" style="display:none; margin-top:20px;">
+
+<button class="btn btn-light m-2"
+onclick="window.location.href='phones.html'">
+📱 Phones
+</button>
+
+<button class="btn btn-light m-2"
+onclick="window.location.href='fashion.html'">
+👕 Fashion
+</button>
+
+<button class="btn btn-light m-2"
+onclick="window.location.href='watches.html'">
+⌚ Watches
+</button>
+
+<button class="btn btn-light m-2"
+onclick="window.location.href='shoes.html'">
+👟 Shoes
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<div class="container search-box">
+<input
+type="text"
+id="searchInput"
+class="form-control form-control-lg"
+placeholder="Search Products...">
+</div>
+<section class="offer-banner">
+
+<div class="offer-content">
+
+<h2>🔥 Mega Sale 2026</h2>
+
+<p>
+Get Up To 50% OFF On Phones,
+Fashions, Watches and Shoes. Limited Time Offer!
+</p>
+
+<button class="offer-btn">
+Shop Deals
+</button>
+
+</div>
+
+</section>
+<section id="products" class="container py-5">
+
+
+
+<section class="reviews-section">
+
+<h2 class="text-center mb-5">
+⭐ Customer Reviews
+</h2>
+
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="review-card">
+<h5>Bhavana </h5>
+<p>⭐⭐⭐⭐⭐</p>
+<p>
+Amazing products and super fast delivery.
+Highly recommended!
+</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="review-card">
+<h5>Yakshita Uday</h5>
+<p>⭐⭐⭐⭐⭐</p>
+<p>
+Excellent quality and best prices.
+Loved the shopping experience.
+</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="review-card">
+<h5>Yasaswini</h5>
+<p>⭐⭐⭐⭐⭐</p>
+<p>
+Premium design and smooth ordering process.
+</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+<footer>
+<h4>NovaCart</h4>
+<p>Premium Shopping Experience</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+<script>
+
+window.onload = function(){
+
+setTimeout(function(){
+
+document.getElementById("loader").style.display="none";
+
+},1500);
+
+}
+
+</script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+
+AOS.init({
+
+duration:1200,
+
+once:true
+
+});
+
+</script>
+<script>
+
+const shopBtn =
+document.getElementById("shopNowBtn");
+
+const menu =
+document.getElementById("categoryMenu");
+
+shopBtn.onclick = function(){
+
+if(menu.style.display === "none"){
+
+menu.style.display = "block";
+
+}
+else{
+
+menu.style.display = "none";
+
+}
+
+};
+
+</script>
+</body>
+</html>

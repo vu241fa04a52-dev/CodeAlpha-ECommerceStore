@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NovaCart Checkout</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(
+135deg,
+#064e3b,
+#065f46,
+#0f766e,
+#1d4ed8
+);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+min-height:100vh;
+color:white;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.checkout-container{
+max-width:900px;
+margin:50px auto;
+}
+
+.checkout-card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border-radius:25px;
+padding:30px;
+}
+
+.page-title{
+text-align:center;
+font-size:42px;
+font-weight:900;
+margin-bottom:30px;
+}
+
+.form-control{
+padding:14px;
+border:none;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+.form-select{
+padding:14px;
+border:none;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+.order-summary{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+padding:25px;
+border-radius:20px;
+margin-top:25px;
+}
+
+.total-price{
+font-size:32px;
+font-weight:800;
+color:#4ade80;
+}
+
+.place-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#22c55e;
+color:white;
+font-weight:700;
+font-size:18px;
+transition:.4s;
+}
+
+.place-btn:hover{
+transform:translateY(-5px);
+}
+
+.popup{
+position:fixed;
+top:20px;
+right:20px;
+background:#22c55e;
+padding:15px 25px;
+border-radius:12px;
+display:none;
+z-index:999;
+font-weight:700;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container checkout-container">
+
+<h1 class="page-title">
+💳 Checkout
+</h1>
+
+<div class="checkout-card">
+
+<div class="row">
+
+<div class="col-md-6">
+
+<input type="text" id="fullName" class="form-control" placeholder="Full Name">
+
+<input type="tel" id="mobile" class="form-control" placeholder="Mobile Number">
+
+<input type="text" id="address" class="form-control" placeholder="Address">
+
+<input type="text" id="city" class="form-control" placeholder="City">
+
+<input type="text" id="pincode" class="form-control" placeholder="Pincode">
+
+</div>
+
+<div class="col-md-6">
+
+<select class="form-select">
+
+<option>
+Select Payment Method
+</option>
+
+<option>
+Cash On Delivery
+</option>
+
+</select>
+
+<div class="order-summary">
+
+<h4>Order Summary</h4>
+
+<hr>
+
+<p>Products Total</p>
+
+<h2 id="productTotal"
+class="total-price">
+
+₹0
+
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<button
+class="place-btn"
+onclick="placeOrder()">
+
+Place Order
+
+</button>
+
+</div>
+
+</div>
+
+<div id="popup" class="popup">
+✅ Order Placed Successfully
+</div>
+
+<script>
+
+
+async function placeOrder(){
+
+let fullName =
+document.getElementById("fullName").value.trim();
+
+let mobile =
+document.getElementById("mobile").value.trim();
+
+let address =
+document.getElementById("address").value.trim();
+
+let city =
+document.getElementById("city").value.trim();
+
+let pincode =
+document.getElementById("pincode").value.trim();
+
+if(
+fullName==="" ||
+mobile==="" ||
+address==="" ||
+city==="" ||
+pincode===""){
+
+alert("⚠ Please Fill All Details");
+return;
+
+}
+
+let total =
+document.getElementById("productTotal")
+.innerText
+.replace("₹","");
+
+let response = await fetch(
+"http://localhost:5000/place-order",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+fullName,
+mobile,
+address,
+city,
+pincode,
+total
+})
+}
+);
+
+let data = await response.json();
+
+if(data.success){
+
+alert("✅ Order Placed Successfully");
+
+window.location.href="success.html";
+
+}
+
+}
+
+</script>
+<script>
+
+async function loadTotal(){
+
+let response = await fetch(
+"http://localhost:5000/cart-items"
+);
+
+let cart = await response.json();
+
+let total = 0;
+
+cart.forEach(item=>{
+total += item.price * item.qty;
+});
+
+document.getElementById("productTotal")
+.innerHTML = "₹" + total;
+
+}
+
+loadTotal();
+
+</script>
+</body>
+</html>

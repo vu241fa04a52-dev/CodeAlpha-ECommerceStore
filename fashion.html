@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NovaCart Fashion</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f8fafc;
+overflow-x:hidden;
+min-height:100vh;
+}
+
+.header{
+padding:30px;
+text-align:center;
+color:black;
+font-size:38px;
+font-weight:900;
+letter-spacing:1px;
+}
+.back-btn{
+
+background:white;
+
+border:1px solid #e5e7eb;
+
+color:#111827;
+
+padding:10px 20px;
+
+border-radius:12px;
+
+backdrop-filter:blur(15px);
+
+transition:.4s;
+
+}
+
+.back-btn:hover{
+
+transform:translateX(-5px);
+
+background:#f3f4f6;
+
+}
+.products{
+padding:30px;
+}
+
+.product-card{
+background:white;
+border:none;
+border-radius:25px;
+overflow:hidden;
+height:100%;
+transition:.5s;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+.product-card:hover{
+
+transform:
+translateY(-12px)
+scale(1.03);
+
+box-shadow:
+0 25px 50px
+rgba(0,0,0,.35);
+
+}
+.product-card img{
+width:100%;
+height:250px;
+object-fit:cover;
+transition:.5s;
+}
+.product-card:hover img{
+
+transform:scale(1.12);
+
+}
+
+.card-body{
+padding:18px;
+color:#111827;
+}
+
+.product-name{
+font-size:20px;
+font-weight:700;
+margin-bottom:10px;
+}
+
+.rating{
+color:#FFD700;
+font-size:14px;
+margin-bottom:10px;
+}
+
+.price{
+font-size:24px;
+font-weight:800;
+color:#22c55e;
+}
+
+.old-price{
+text-decoration:line-through;
+color:#cbd5e1;
+font-size:14px;
+}
+
+.discount{
+background:#ef4444;
+display:inline-block;
+padding:4px 10px;
+border-radius:20px;
+font-size:12px;
+margin-top:10px;
+margin-bottom:10px;
+}
+.btn-details{
+
+width:100%;
+
+border:none;
+
+padding:12px;
+
+border-radius:12px;
+
+background:linear-gradient(
+45deg,
+#ff006e,
+#e60023
+);
+
+color:white;
+
+font-weight:700;
+
+margin-top:12px;
+
+transition:.4s;
+
+}
+
+.btn-details:hover{
+
+transform:
+translateY(-4px);
+
+box-shadow:
+0 10px 30px
+rgba(255,0,110,.4);
+
+}
+.glow{
+position:fixed;
+border-radius:50%;
+filter:blur(90px);
+z-index:-1;
+}
+
+.glow1{
+width:300px;
+height:300px;
+background:#ff006e;
+top:80px;
+left:-80px;
+animation:float1 8s ease-in-out infinite;
+}
+
+.glow2{
+width:250px;
+height:250px;
+background:#3a86ff;
+right:-60px;
+top:250px;
+animation:float2 10s ease-in-out infinite;
+}
+
+.glow3{
+width:280px;
+height:280px;
+background:#8338ec;
+bottom:50px;
+left:40%;
+animation:float3 9s ease-in-out infinite;
+}
+#FashionSearch{
+
+background:white;
+
+border:none;
+
+color:#111827;
+
+backdrop-filter:blur(15px);
+
+}
+
+#FashionSearch::placeholder{
+
+color:#cbd5e1;
+
+}
+
+@keyframes bgMove{
+0%{
+background-position:0% 50%;
+}
+50%{
+background-position:100% 50%;
+}
+100%{
+background-position:0% 50%;
+}
+}
+
+@keyframes float1{
+50%{
+transform:translateY(-40px);
+}
+}
+
+@keyframes float2{
+50%{
+transform:translateY(40px);
+}
+}
+
+@keyframes float3{
+50%{
+transform:translateY(-30px);
+}
+}
+</style>
+</head>
+
+<body>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+<div class="glow glow3"></div>
+<div class="container pt-4">
+
+<button
+class="back-btn" 
+onclick="window.location.href='products.html'">
+
+← Back To Products
+
+</button>
+
+</div>
+<div class="header">
+👟 Premium Fashion Collection
+</div>
+
+<div class="container mb-4">
+
+<input
+type="text"
+id="FashionSearch"
+class="form-control form-control-lg"
+placeholder="🔍 Search Fashion Items...">
+
+</div>
+
+<div class="container products">
+<div class="container products">
+
+<div class="row g-4">
+
+<!-- Fashion 1 -->
+<div class="col-lg-3 col-md-6">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab">
+<div class="card-body">
+<div class="product-name">classic t-shirt</div>
+<div class="rating">⭐⭐⭐⭐⭐ (4.8)</div>
+<div class="price">₹4,999</div>
+<div class="old-price">₹6,499</div>
+<div class="discount">23% OFF</div>
+<button 
+class="btn-details"
+onclick="window.location.href='classic-t-shirt.html'">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- Fashion 2 -->
+<div class="col-lg-3 col-md-6">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1542272604-787c3835535d">
+<div class="card-body">
+<div class="product-name">denium jacket</div>
+<div class="rating">⭐⭐⭐⭐⭐ (4.7)</div>
+<div class="price">₹5,499</div>
+<div class="old-price">₹7,999</div>
+<div class="discount">18% OFF</div>
+<button 
+class="btn-details"
+onclick="window.location.href='denium-jacket.html'">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- Fashion 3 -->
+<div class="col-lg-3 col-md-6">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7">
+<div class="card-body">
+<div class="product-name">casual hoodie</div>
+<div class="rating">⭐⭐⭐⭐⭐ (4.9)</div>
+<div class="price">₹3,999</div>
+<div class="old-price">₹5,499</div>
+<div class="discount">30% OFF</div>
+<button 
+class="btn-details"
+onclick="window.location.href='casual-hoodie.html'">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- Fashion 4 -->
+<div class="col-lg-3 col-md-6">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1603252109303-2751441dd157">
+<div class="card-body">
+<div class="product-name">formal shirt</div>
+<div class="rating">⭐⭐⭐⭐⭐ (4.8)</div>
+<div class="price">₹4,199</div>
+<div class="old-price">₹8,499</div>
+<div class="discount">20% OFF</div>
+<button
+ class="btn-details"
+ onclick="window.location.href='formal-shirt.html'">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- Fashion 5 -->
+<div class="col-lg-3 col-md-6">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c">
+<div class="card-body">
+<div class="product-name">traditional saree</div>
+<div class="rating">⭐⭐⭐⭐⭐ (4.6)</div>
+<div class="price">₹3,799</div>
+<div class="old-price">₹4,999</div>
+<div class="discount">25% OFF</div>
+<button 
+class="btn-details"
+onclick="window.location.href='traditional-saree.html'">View Details</button>
+</div>
+</div>
+</div>
+
+<!-- Fashion 6 -->
+<div class="col-lg-3 col-md-6">
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246">
+<div class="card-body">
+<div class="product-name">stylish jeans</div>
+<div class="rating">⭐⭐⭐⭐⭐ (4.7)</div>
+<div class="price">₹2,499</div>
+<div class="old-price">₹5,299</div>
+<div class="discount">35% OFF</div>
+<button 
+class="btn-details"
+onclick="window.location.href='stylish-jeans.html'">View Details</button>
+</div>
+</div>
+</div>
+
+<script>
+
+document.getElementById("FashionSearch")
+.addEventListener("keyup", function(){
+
+let value =
+this.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".product-card");
+
+cards.forEach(card=>{
+
+let text =
+card.innerText.toLowerCase();
+
+if(text.includes(value)){
+
+card.parentElement.style.display="block";
+
+}
+else{
+
+card.parentElement.style.display="none";
+
+}
+
+});
+
+});
+
+</script>
+</body>
+</html>

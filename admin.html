@@ -1,0 +1,49 @@
+<h1>All Orders</h1>
+
+<div id="orders"></div>
+
+<script>
+
+async function loadOrders(){
+
+let response = await fetch(
+"http://localhost:5000/orders"
+);
+
+let orders = await response.json();
+
+let output = "";
+
+orders.forEach(order=>{
+
+output += `
+<div style="
+border:1px solid black;
+padding:15px;
+margin:10px;
+">
+
+<h3>${order.fullName}</h3>
+
+<p>Mobile: ${order.mobile}</p>
+
+<p>Address: ${order.address}</p>
+
+<p>City: ${order.city}</p>
+
+<p>Pincode: ${order.pincode}</p>
+
+<p>Total: ₹${order.total}</p>
+
+</div>
+`;
+
+});
+
+document.getElementById("orders").innerHTML = output;
+
+}
+
+loadOrders();
+
+</script>
